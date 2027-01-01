@@ -1,0 +1,13 @@
+{
+  "name": "money-ledger",
+  "version": "0.2.0",
+  "description": "A conversational double-entry ledger: send Claude your bank statements and messages, and ask what you spend, who owes whom and what you are worth.",
+  "author": {
+    "name": "Abdullah0297445",
+    "url": "https://github.com/Abdullah0297445"
+  },
+  "homepage": "https://github.com/Abdullah0297445/money-ledger",
+  "repository": "https://github.com/Abdullah0297445/money-ledger",
+  "license": "MIT",
+  "keywords": ["ledger", "double-entry", "personal-finance", "expenses", "bank-statements", "net-worth"]
+}

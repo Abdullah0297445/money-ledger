@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+.venv/
+
+*.pdf
+*.csv
+*.xlsx
+*.xls
+*.jpg
+*.jpeg
+*.png
+
+in-*.json
+plan.json
+answers.json
+write.json
