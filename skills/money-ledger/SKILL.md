@@ -39,7 +39,7 @@ A bank line is mostly the bank talking: how the money travelled, which bank the 
 
 Every recorded transaction is an example. For a new bank line, the script finds past lines with the same end (same account, same direction) and does what was done then: same party, category and split. If the last few differ, one of them was shared, or the end is new, a person decides, and that decision is the next example.
 
-So there are no aliases, defaults or rules to keep. The same withdrawal can mean different things on two accounts, because that is what was done there before. A shop can be shared on one account and not on another: who it is comes from the name, for whom it is from the account. A shop's many spellings are many ends of one party. Two customer numbers at one company can be treated differently, because the number is part of the end. To teach the ledger something, answer a question or correct a transaction.
+So there are no aliases, defaults or rules to keep. The same withdrawal can mean different things on two accounts, because that is what was done there before. A shop can be shared on one account and not on another: who it is comes from the name, and for whom it is from what was done on that account. So the first time a shared shop turns up on another account, the script asks. A shop's many spellings are many ends of one party. Two customer numbers at one company can be treated differently, because the number is part of the end. To teach the ledger something, answer a question or correct a transaction.
 
 Hold on to this when something new comes up. Say it as "source to sink, for whom" and record it: a new situation needs a new example, never a new rule, kind, field or tab. If someone tells you a fact in advance, use it to answer the question when the first such line comes.
 
@@ -57,7 +57,7 @@ Prices are needed about once a month, for the last day of the month, and about o
 
 - **Automatic**: past lines with this end agree, or two statements prove the two sides of one move: a shared reference, an account's number, the owner's own name.
 - **Confirm**: there is a suggestion, but it is the first time on this account, only looks like a known name, was shared lately, differs from last time, is unusually large, or may be a duplicate.
-- **Ask**: the end is new, or it doesn't say how many units.
+- **Ask**: the end is new, it is shared on another account and new on this one, or it doesn't say how many units.
 - **Stop**: the statement doesn't add up, or its account isn't a party yet.
 
 ## Use subagents freely
@@ -107,6 +107,7 @@ Work in one folder. `L` stands for `uv run <skill folder>/scripts/ledger.py`, wh
 
    - `"4"` is a question and covers all its lines. `"#17"` is one line, by the number that `list` shows. Any line can be changed, automatic ones too.
    - `accept_all` accepts the confirm questions that aren't listed. Ask questions are recorded only if answered.
+   - For a shop that is shared on another account, answer with its split here, or `"shares": ""` if it is the owner's alone.
    - For a person, a category means given and no category means owed. `"category": ""` takes a suggested one away.
    - Fields: `party`, `kind` and `unit` (for a new party), `quantity`, `amount`, `category`, `shares`, `source`, `sink`, `"skip": true`, `"new": true` (not the row it seemed to repeat).
    - An own account without statements, such as cash, is checked by asking what it really holds. Record the difference in `extra`, as shown, dated the last day that the statements cover.

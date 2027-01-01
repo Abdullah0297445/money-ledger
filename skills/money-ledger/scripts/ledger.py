@@ -380,11 +380,6 @@ def usual(values):
     """What was done most often lately. On a tie, the latest."""
     return max(reversed(values), key=values.count) if values else None
 
-def private(L, acc):
-    """An account on which hardly anything is shared."""
-    spent = [t for t in L.tx if acc in (t["source"], t["sink"]) and L.meaning(t) in SPENT]
-    return len(spent) >= HISTORY and 10 * sum(bool(t["shares"]) for t in spent) < len(spent)
-
 def follow(L, it, past, acc=None):
     """Do what was done the last few times. If those differ, or it was shared, a person decides."""
     past = [t for t in past if t]; last = past[-HISTORY:]
@@ -393,10 +388,12 @@ def follow(L, it, past, acc=None):
         if not it["category"] and ks != ("Mine", "Mine") and (needs or not it.get("told")):
             it["category"] = usual([t["category"] for t in last])
             if len({t["category"] for t in last}) > 1: it["confirm"].append("the last few had different categories" if needs else "sometimes owed and sometimes not")
-        # who it is comes from the name, wherever it was seen. For whom it is goes by the account.
-        here = [t for t in past if acc in (t["source"], t["sink"])] or ([] if acc and private(L, acc) else past)
-        shared = [t["shares"] for t in here[-HISTORY:] if t["shares"]]
-        if shared and not it["shares"] and it["category"] not in ("", "Income") and not it.get("told"): it["shares"] = shared[-1]; it["confirm"].append("shared recently: same split again?")
+        # who it is comes from the name, wherever it was seen. For whom it is, only this account's own past can say.
+        if it["category"] not in ("", "Income") and not it["shares"] and not it.get("told"):
+            here = [t for t in past if acc in (t["source"], t["sink"])]
+            split = next((t["shares"] for t in reversed((here or past)[-HISTORY:]) if t["shares"]), "")
+            if split and here: it["shares"] = split; it["confirm"].append("shared recently: same split again?")
+            elif split: it["ask"].append(f"{split} on another account: shared here too?")
         if len(past) >= HISTORY and it["amount"] > UNUSUAL * statistics.median(t["amount"] for t in past): it["confirm"].append(f"more than {UNUSUAL} times the usual {statistics.median(t['amount'] for t in past):,.0f}")
     if needs and not it["category"]: it["ask"].append("needs a category")
     if L.limit and it["amount"] >= L.limit: it["confirm"].append(f"{L.limit:,.0f} or more")
