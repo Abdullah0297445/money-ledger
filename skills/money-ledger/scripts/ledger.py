@@ -381,9 +381,9 @@ def usual(values):
     return max(reversed(values), key=values.count) if values else None
 
 def private(L, acc):
-    """An account on which hardly anything is shared."""
+    """An account used mostly for the owner alone: under a third of its spending is shared. A few shared payments don't change what it is for."""
     spent = [t for t in L.tx if acc in (t["source"], t["sink"]) and L.meaning(t) in SPENT]
-    return len(spent) >= HISTORY and 10 * sum(bool(t["shares"]) for t in spent) < len(spent)
+    return len(spent) >= HISTORY and 3 * sum(bool(t["shares"]) for t in spent) < len(spent)
 
 def follow(L, it, past, acc=None):
     """Do what was done the last few times. If those differ, or it was shared, a person decides."""
